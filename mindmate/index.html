@@ -1,0 +1,194 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMate - Healthy Mind, Happy Life</title>
+
+  <!-- Google Fonts & External Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ==========================================================================
+       1. Vertical Layout Container
+       ========================================================================== */
+    .vertical-container {
+      max-width: 380px;
+      margin: 24px auto;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border, #E2E8F0);
+      border-radius: 28px;
+      box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.1);
+      box-sizing: border-box;
+    }
+
+    /* ==========================================================================
+       2. Glowing Logo Display
+       ========================================================================== */
+    .logo-wrapper {
+      position: relative;
+      margin-top: 4px;
+    }
+
+    .logo-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(37, 99, 235, 0.15));
+      z-index: 0;
+      filter: blur(8px);
+    }
+
+    .app-logo {
+      position: relative;
+      z-index: 1;
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--surface-secondary, #F8FAFC);
+      padding: 18px;
+      border: 3px solid var(--border, #E2E8F0);
+      box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-wrapper:hover .app-logo {
+      transform: scale(1.04);
+    }
+
+    /* ==========================================================================
+       3. Branding & Typography
+       ========================================================================== */
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .splash-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main, #0F172A);
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .splash-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0284C7;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       4. Text Summary Card
+       ========================================================================== */
+    .splash-text-card {
+      width: 100%;
+      padding: 18px 16px;
+      margin: 0;
+      background: var(--surface-secondary, #F8FAFC);
+      border: 1px solid var(--border, #E2E8F0);
+      border-radius: 16px;
+      box-sizing: border-box;
+    }
+
+    .splash-text-card p {
+      color: var(--text-muted, #64748B);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       5. Primary Action CTA Button
+       ========================================================================== */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #2563EB, #0284C7);
+      border: none;
+      border-radius: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.45);
+    }
+
+    /* ==========================================================================
+       6. Footer Tagline
+       ========================================================================== */
+    .footer-tagline {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted, #64748B);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="vertical-container">
+
+    <!-- Glowing Logo -->
+    <div class="logo-wrapper">
+      <img src="logo.png" class="app-logo" alt="MindMate Logo">
+    </div>
+
+    <!-- Title & Subtitle -->
+    <div class="brand-group">
+      <h1 class="splash-title">MindMate</h1>
+      <p class="splash-subtitle">Healthy Mind • Happy Life</p>
+    </div>
+
+    <!-- Welcome Summary Card -->
+    <div class="splash-text-card">
+      <p>
+        Welcome to your personal wellness space. Track your mood, practice mindfulness, and cultivate daily inner peace.
+      </p>
+    </div>
+
+    <!-- Get Started CTA Link -->
+    <a href="home.html" class="cta-btn">
+      Get Started ✨
+    </a>
+
+    <!-- Footer Tagline -->
+    <span class="footer-tagline">Your Mental Health Matters 💙</span>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

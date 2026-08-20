@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-focus: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-pill: #f0f9ff;
+      --accent-pill-text: #0284c7;
+      --card-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 1px 1px rgba(255, 255, 255, 0.9) inset;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      color: var(--text-main);
+    }
+
+    /* Container */
+    .container {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 28px;
+      padding: 32px 32px 40px 32px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border);
+    }
+
+    /* Back to Home Navigation Link */
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      transition: color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .back-home:hover {
+      color: var(--accent-pill-text);
+      transform: translateX(-2px);
+    }
+
+    .header-bar {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header-bar h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .header-bar p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Form Styles */
+    .profile-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .form-group textarea {
+      resize: none;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--border-focus);
+      background: var(--surface);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+    }
+
+    /* Saved Display Layout */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .welcome-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-pill-text);
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .user-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .age-pill {
+      display: inline-block;
+      margin-top: 10px;
+      margin-bottom: 28px;
+      padding: 6px 18px;
+      background: var(--accent-pill);
+      color: var(--accent-pill-text);
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 20px;
+    }
+
+    .goal-container {
+      width: 100%;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .goal-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-pill-text);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .goal-text {
+      font-size: 16px;
+      color: var(--text-main);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary-gradient);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 16px -4px rgba(2, 132, 199, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      box-shadow: 0 12px 20px -4px rgba(2, 132, 199, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .edit-btn {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .edit-btn:hover {
+      background: var(--surface-subtle);
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- FORM VIEW -->
+    <div id="formSection">
+      <a href="index.html" class="back-home">← Back to Home</a>
+
+      <header class="header-bar">
+        <h1>Set Up Profile</h1>
+        <p>Enter your details below to get started</p>
+      </header>
+
+      <form id="profileForm" class="profile-form">
+        <div class="form-group">
+          <label for="userName">Name</label>
+          <input type="text" id="userName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="userAge">Age</label>
+          <input type="number" id="userAge" min="1" max="120" required />
+        </div>
+
+        <div class="form-group">
+          <label for="userGoal">Goal</label>
+          <textarea id="userGoal" required></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="margin-top: 6px;">Save Profile</button>
+      </form>
+    </div>
+
+    <!-- DISPLAY CARD VIEW -->
+    <div id="displaySection" class="profile-card hidden">
+      <div style="width: 100%; text-align: left;">
+        <a href="home.html" class="back-home">← Back to Home</a>
+      </div>
+
+      <h3 class="welcome-title">Welcome!</h3>
+      <h2 class="user-name" id="displayName">--</h2>
+      <span class="age-pill" id="displayAge">-- years old</span>
+
+      <div class="goal-container">
+        <span class="goal-label">Current Goal</span>
+        <p class="goal-text" id="displayGoal">--</p>
+      </div>
+
+      <button id="editBtn" class="btn edit-btn">Edit Profile</button>
+    </div>
+
+  </main>
+
+  <script>
+    const formSection = document.getElementById("formSection");
+    const displaySection = document.getElementById("displaySection");
+    const profileForm = document.getElementById("profileForm");
+
+    const inputName = document.getElementById("userName");
+    const inputAge = document.getElementById("userAge");
+    const inputGoal = document.getElementById("userGoal");
+
+    const displayName = document.getElementById("displayName");
+    const displayAge = document.getElementById("displayAge");
+    const displayGoal = document.getElementById("displayGoal");
+
+    const editBtn = document.getElementById("editBtn");
+
+    function loadProfile() {
+      const saved = JSON.parse(localStorage.getItem("attractive_user_profile") || "null");
+
+      if (saved) {
+        updateDisplayUI(saved);
+        formSection.classList.add("hidden");
+        displaySection.classList.remove("hidden");
+      }
+    }
+
+    function updateDisplayUI(data) {
+      displayName.textContent = data.name;
+      displayAge.textContent = `${data.age} years old`;
+      displayGoal.textContent = data.goal;
+
+      inputName.value = data.name;
+      inputAge.value = data.age;
+      inputGoal.value = data.goal;
+    }
+
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const profileData = {
+        name: inputName.value.trim(),
+        age: inputAge.value.trim(),
+        goal: inputGoal.value.trim()
+      };
+
+      localStorage.setItem("attractive_user_profile", JSON.stringify(profileData));
+      updateDisplayUI(profileData);
+
+      formSection.classList.add("hidden");
+      displaySection.classList.remove("hidden");
+    });
+
+    editBtn.addEventListener("click", () => {
+      displaySection.classList.add("hidden");
+      formSection.classList.remove("hidden");
+    });
+
+    document.addEventListener("DOMContentLoaded", loadProfile);
+  </script>
+</body>
+</html>

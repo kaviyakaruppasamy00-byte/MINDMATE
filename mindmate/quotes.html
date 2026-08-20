@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Positive Quotes - MindMate</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quote-box {
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+    .quote-text {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-main);
+      transition: opacity 0.2s ease;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .back-link:hover {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header-bar">
+      <h1>💬 Daily Affirmations</h1>
+    </header>
+
+    <p class="subtitle">Get your daily dose of motivation and inner peace ✨</p>
+
+    <!-- Quote Card -->
+    <div class="card quote-box">
+      <p id="quote" class="quote-text">
+        "You don't have to control your thoughts. You just have to stop letting them control you."
+      </p>
+    </div>
+
+    <!-- Action Button -->
+    <button class="nav-btn" onclick="newQuote()" style="justify-content: center; margin-top: 16px;">
+      🌟 New Affirmation
+    </button>
+
+    <a href="home.html" class="back-link">← Back to Home</a>
+
+  </main>
+
+  <script>
+    const quotes = [
+      "🌿 \"You don't have to control your thoughts. You just have to stop letting them control you.\" — Dan Millman",
+      "💙 \"Self-care is how you take your power back.\"",
+      "✨ \"It is okay to rest. Rest is not a reward for work done, but a requirement for growth.\"",
+      "🌱 \"You are not a drop in the ocean. You are the entire ocean in a drop.\" — Rumi",
+      "⭐ \"Breathe. You are stronger than your anxious thoughts.\"",
+      "☀️ \"Small steps in the right direction can turn out to be the biggest steps of your life.\"",
+      "🌸 \"Give yourself the same care and compassion you so freely give to others.\"",
+      "🕊️ \"Peace begins the moment you choose not to allow another person or event to control your emotions.\""
+    ];
+
+    function newQuote() {
+      const quoteEl = document.getElementById("quote");
+      
+      // Brief fade transition effect
+      quoteEl.style.opacity = "0";
+
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        quoteEl.innerText = quotes[randomIndex];
+        quoteEl.style.opacity = "1";
+      }, 200);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant - MindMate</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 40%, #f1f5f9 100%);
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #cbd5e1;
+      --primary-blue: #0369a1;
+      --primary-dark: #0c4a6e;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --shadow-soft: 0 10px 30px -5px rgba(12, 74, 110, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      color: var(--text-main);
+    }
+
+    .container {
+      background: var(--surface);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-bar {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header-bar h1 {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0369a1 0%, #0c4a6e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Quick Prompt Chips */
+    .chip-container {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .chip-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chip:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    /* Chat Area */
+    .chat-box {
+      height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .chat-bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      max-width: 85%;
+      word-wrap: break-word;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bot-bubble {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid #e2e8f0;
+      border-top-left-radius: 4px;
+      align-self: flex-start;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .user-bubble {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-top-right-radius: 4px;
+      align-self: flex-end;
+      font-weight: 600;
+    }
+
+    .typing-indicator {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      align-self: flex-start;
+      display: none;
+    }
+
+    /* Enlarged Input Bar & Small Buttons */
+    .chat-input-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .chat-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.15);
+    }
+
+    /* Compact Send Icon Button */
+    .send-btn {
+      width: 44px;
+      height: 48px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      border-radius: 14px;
+      background: var(--primary-blue);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .send-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Compact Clear Icon Button */
+    .reset-btn {
+      width: 44px;
+      height: 48px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--border);
+      color: var(--text-main);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid #e2e8f0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header class="header-bar">
+      <h1>MindMate AI</h1>
+      <p class="subtitle">Your personal mindfulness &amp; wellness guide</p>
+    </header>
+
+    <!-- Interactive Prompt Chips -->
+    <div class="chip-container">
+      <button type="button" class="chip" onclick="sendQuickPrompt('I am feeling stressed')">Feeling stressed</button>
+      <button type="button" class="chip" onclick="sendQuickPrompt('Give me a quick meditation tip')">Quick meditation</button>
+      <button type="button" class="chip" onclick="sendQuickPrompt('Help me sleep better')">Sleep help</button>
+      <button type="button" class="chip" onclick="sendQuickPrompt('Suggest a positive habit')">Habit idea</button>
+    </div>
+
+    <!-- Chat Display Area -->
+    <div class="chat-box" id="chatBox" aria-live="polite">
+      <div class="chat-bubble bot-bubble">
+        Hello! I'm MindMate AI. How are you feeling today, or what mindfulness goal can I help you with?
+      </div>
+    </div>
+    
+    <div id="typingIndicator" class="typing-indicator" aria-live="polite">MindMate is typing...</div>
+
+    <!-- Expanded Input Area with Minimal Buttons -->
+    <div class="chat-input-group">
+      <button class="reset-btn" type="button" onclick="clearChat()" title="Clear Chat">🧹</button>
+      <input type="text" id="userInput" class="chat-input" placeholder="Type your message..." onkeydown="handleKeyPress(event)">
+      <button class="send-btn" type="button" onclick="sendMessage()" title="Send">➤</button>
+    </div>
+
+    <a href="home.html" class="back-link">← Back to Home</a>
+  </main>
+
+  <script>
+    const knowledgeBase = [
+      { keywords: ['stress', 'anxious', 'overwhelmed'], response: "When feeling stressed, try the 4-7-8 breathing technique: Inhale for 4s, hold for 7s, and exhale slowly for 8s. Repeat this 3 times." },
+      { keywords: ['meditat', 'mindful', 'focus'], response: "Meditation doesn't require emptying your mind—it's about observing your thoughts without judgment. Try starting with just 2 minutes of focused breathing today." },
+      { keywords: ['sleep', 'tired', 'rest', 'insomnia'], response: "To improve sleep quality, try placing your phone away 30 minutes before bed and practicing a quick body scan exercise to release physical tension." },
+      { keywords: ['habit', 'routine', 'goal'], response: "Building habits works best with 'habit stacking.' Pair a new habit with an existing one—like taking 3 deep breaths right after pouring your morning coffee!" },
+      { keywords: ['hi', 'hello', 'hey'], response: "Hello there! I'm here to support your mental well-being. How are you holding up today?" }
+    ];
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    function sendQuickPrompt(promptText) {
+      document.getElementById('userInput').value = promptText;
+      sendMessage();
+    }
+
+    function clearChat() {
+      const chatBox = document.getElementById('chatBox');
+      chatBox.innerHTML = `
+        <div class="chat-bubble bot-bubble">
+          Chat cleared. How else can I support you today?
+        </div>
+      `;
+    }
+
+    function generateResponse(text) {
+      const lowerText = text.toLowerCase();
+      for (const entry of knowledgeBase) {
+        if (entry.keywords.some(keyword => lowerText.includes(keyword))) {
+          return entry.response;
+        }
+      }
+      return "Thank you for sharing. Taking a brief pause to observe your breathing can bring clarity. What else is on your mind?";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const chatBox = document.getElementById('chatBox');
+      const typingIndicator = document.getElementById('typingIndicator');
+      const text = input.value.trim();
+
+      if (!text) return;
+
+      // User Message
+      const userMessage = document.createElement('div');
+      userMessage.className = 'chat-bubble user-bubble';
+      userMessage.textContent = text;
+      chatBox.appendChild(userMessage);
+
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Show Typing Animation
+      typingIndicator.style.display = 'block';
+
+      setTimeout(() => {
+        typingIndicator.style.display = 'none';
+
+        // Bot Response
+        const botReply = document.createElement('div');
+        botReply.className = 'chat-bubble bot-bubble';
+        botReply.textContent = generateResponse(text);
+        
+        chatBox.appendChild(botReply);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        input.focus();
+      }, 700);
+    }
+  </script>
+
+</body>
+</html>

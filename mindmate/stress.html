@@ -1,0 +1,373 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Relief - MindMate</title>
+    
+    <!-- Theme Flash Prevention -->
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem("mindmate_theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+      :root {
+        --accent-blue: #38bdf8;
+        --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+        --bg-body: #f1f5f9;
+        --surface-main: #ffffff;
+        --surface-card: #f8fafc;
+        --border-card: #e2e8f0;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: var(--bg-body);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px 16px;
+        color: var(--text-main);
+      }
+
+      /* Main Container Frame */
+      .container {
+        background: var(--surface-main);
+        width: 100%;
+        max-width: 480px; 
+        border-radius: 28px;
+        padding: 32px 28px;
+        box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+
+      /* Horizontal Header Layout */
+      .header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .header-title-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .header-icon {
+        font-size: 26px;
+        line-height: 1;
+        color: #38bdf8;
+      }
+
+      .header-bar h1 {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #38bdf8;
+        letter-spacing: -0.3px;
+      }
+
+      .header-bar h1 span {
+        display: block;
+      }
+
+      .subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.45;
+        font-weight: 500;
+        max-width: 220px;
+        text-align: right;
+      }
+
+      /* Sequential Card Stack */
+      .sequential-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      /* Side-by-Side Card Design */
+      .relief-card {
+        background: var(--surface-card);
+        border: 1px solid var(--border-card);
+        border-radius: 16px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .relief-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px -4px rgba(14, 165, 233, 0.1);
+      }
+
+      .card-icon {
+        font-size: 22px;
+        line-height: 1;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .card-content {
+        flex: 1;
+      }
+
+      .step-tag {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #38bdf8;
+        margin-bottom: 4px;
+      }
+
+      .relief-card h2 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: var(--text-main);
+        letter-spacing: -0.2px;
+      }
+
+      .relief-card p {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      /* Compact Horizontal Breathing Widget */
+      .breath-widget {
+        margin-top: 12px;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 6px 6px 6px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border-card);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      }
+
+      .breath-widget-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .breath-circle {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #38bdf8, #2563eb);
+        transition: transform 4s ease-in-out;
+      }
+
+      .breath-circle.inhale {
+        transform: scale(1.3);
+      }
+
+      .breath-circle.hold {
+        transform: scale(1.3);
+        filter: brightness(1.1);
+      }
+
+      .breath-circle.exhale {
+        transform: scale(1);
+      }
+
+      .breath-status {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .breath-btn {
+        background: #0f172a;
+        color: #ffffff;
+        border: none;
+        padding: 8px 18px;
+        font-size: 11.5px;
+        font-weight: 700;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      .breath-btn:hover {
+        background: #1e293b;
+      }
+
+      /* Center Bottom Link */
+      .center-wrapper {
+        text-align: center;
+      }
+
+      .back-link {
+        display: inline-block;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 14px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-card);
+        transition: all 0.2s ease;
+      }
+
+      .back-link:hover {
+        color: var(--text-main);
+        background: var(--border-card);
+      }
+    </style>
+</head>
+<body>
+
+<main class="container">
+
+    <!-- Header Section -->
+    <header class="header-bar">
+        <div class="header-title-group">
+            <span class="header-icon">💡</span>
+            <h1>
+                <span>Stress</span>
+                <span>Relief</span>
+            </h1>
+        </div>
+        <p class="subtitle">Follow these calming habits step-by-step to reset your mind 🌿</p>
+    </header>
+
+    <!-- Sequential Cards Stack -->
+    <div class="sequential-stack">
+
+        <!-- Step 1 -->
+        <div class="relief-card">
+            <div class="card-icon">🌬️</div>
+            <div class="card-content">
+                <span class="step-tag">Step 1 • Breathing</span>
+                <h2>Box Breathing (4–4–4–4)</h2>
+                <p>Inhale for 4s, hold for 4s, exhale for 4s, and hold for 4s. Slow, steady breaths trigger your brain's relaxation response and lower heart rate instantly.</p>
+                
+                <div class="breath-widget">
+                    <div class="breath-widget-left">
+                        <div class="breath-circle" id="breathCircle"></div>
+                        <span class="breath-status" id="breathStatus">Ready</span>
+                    </div>
+                    <button class="breath-btn" id="startBreathBtn" onclick="toggleBreathing()">Start Exercise</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relief-card">
+            <div class="card-icon">🎧</div>
+            <div class="card-content">
+                <span class="step-tag">Step 2 • Sound</span>
+                <h2>Soundscapes & Beats</h2>
+                <p>Plug in your headphones and tune out the noise. Soft ambient sounds or 432 Hz frequency audio can shift your brain from high alert to calm focus.</p>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relief-card">
+            <div class="card-icon">🌱</div>
+            <div class="card-content">
+                <span class="step-tag">Step 3 • Mindset</span>
+                <h2>Mindful Micro–Pauses</h2>
+                <p>Step away from screen overload for 2 minutes. Acknowledge three things you're grateful for right now to interrupt spiraling thoughts.</p>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relief-card">
+            <div class="card-icon">🚶‍♂️</div>
+            <div class="card-content">
+                <span class="step-tag">Step 4 • Movement</span>
+                <h2>Grounding Walk</h2>
+                <p>Change your environment, stretch your legs, and focus on physical sensations—feel your feet hit the floor to pull yourself back to the present moment.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Back Link -->
+    <div class="center-wrapper">
+        <a href="home.html" class="back-link">← Back to Home</a>
+    </div>
+
+</main>  
+
+<script src="script.js"></script>
+<script>
+  let breathingInterval = null;
+  let isBreathing = false;
+
+  function toggleBreathing() {
+    const btn = document.getElementById("startBreathBtn");
+    const circle = document.getElementById("breathCircle");
+    const status = document.getElementById("breathStatus");
+
+    if (isBreathing) {
+      clearInterval(breathingInterval);
+      isBreathing = false;
+      btn.innerText = "Start Exercise";
+      status.innerText = "Ready";
+      circle.className = "breath-circle";
+      return;
+    }
+
+    isBreathing = true;
+    btn.innerText = "Stop Exercise";
+    
+    const steps = [
+      { text: "Inhale...", class: "breath-circle inhale" },
+      { text: "Hold...", class: "breath-circle hold" },
+      { text: "Exhale...", class: "breath-circle exhale" },
+      { text: "Hold...", class: "breath-circle exhale" }
+    ];
+
+    let currentStep = 0;
+
+    function runStep() {
+      const step = steps[currentStep];
+      status.innerText = step.text;
+      circle.className = step.class;
+      currentStep = (currentStep + 1) % steps.length;
+    }
+
+    runStep();
+    breathingInterval = setInterval(runStep, 4000);
+  }
+</script>
+
+</body>
+</html>
