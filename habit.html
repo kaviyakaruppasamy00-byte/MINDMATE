@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Habits - MindMate</title>
+  
+  <!-- Theme Flash Prevention -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("mindmate_theme");
+      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e2e8f0 100%);
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --primary-blue: #0284c7;
+      --primary-dark: #0369a1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --shadow-soft: 0 10px 25px -5px rgba(3, 105, 161, 0.05), 0 8px 10px -6px rgba(3, 105, 161, 0.05);
+      --shadow-hover: 0 20px 25px -5px rgba(3, 105, 161, 0.1), 0 8px 10px -6px rgba(3, 105, 161, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+      color: var(--text-main);
+    }
+
+    /* Container */
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 50px -12px rgba(12, 74, 110, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header Section */
+    .header-bar {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header-bar h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Progress Display */
+    .score-card {
+      width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .score-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .score-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+    }
+
+    .score-count {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e0f2fe;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
+      border-radius: 99px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Input Form Layout */
+    .add-habit-form {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .add-habit-form:focus-within {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12);
+    }
+
+    /* Input Box */
+    .add-habit-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .add-habit-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Add Button */
+    .add-habit-btn {
+      height: 40px;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+    }
+
+    .add-habit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .add-habit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Habit Stack */
+    .habit-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    /* Habit Item Container */
+    .habit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+
+    .habit-btn-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .habit-emoji {
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    /* Action Icons Group */
+    .habit-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-icon {
+      font-size: 13px;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      color: transparent;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Delete Button */
+    .delete-btn {
+      background: transparent;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      opacity: 0.4;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .delete-btn:hover {
+      opacity: 1;
+      background: #fee2e2;
+      transform: scale(1.1);
+    }
+
+    /* Hover State */
+    .habit-btn:hover {
+      transform: translateY(-2px);
+      border-color: #bae6fd;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .habit-btn:hover .habit-emoji {
+      transform: scale(1.15);
+    }
+
+    .habit-btn:hover .check-icon {
+      border-color: var(--primary-blue);
+    }
+
+    /* Completed State */
+    .habit-btn.completed {
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+    }
+
+    .habit-btn.completed .habit-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .habit-btn.completed .check-icon {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    /* Back Link Option */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- Header Section -->
+    <header class="header-bar">
+      <h1>Daily Habits</h1>
+      <p class="subtitle">Complete your positive habits today!</p>
+    </header>
+
+    <!-- Interactive Progress Display -->
+    <div class="score-card">
+      <div class="score-header">
+        <span class="score-title">Progress</span>
+        <span class="score-count" id="scoreText">0 of 4 Completed</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Input to Add Custom Habit -->
+    <form class="add-habit-form" onsubmit="addCustomHabit(event)">
+      <input type="text" id="habitInput" class="add-habit-input" placeholder="Type a new habit..." required>
+      <button type="submit" class="add-habit-btn">+ Add</button>
+    </form>
+
+    <!-- Habit Buttons Stack -->
+    <div class="habit-stack" id="habitStack">
+      
+      <div class="habit-btn" onclick="toggleHabit(this, event)">
+        <div class="habit-btn-content">
+          <span class="habit-emoji"></span>
+          <span class="habit-text">Drink Water</span>
+        </div>
+        <div class="habit-actions">
+          <span class="check-icon">✓</span>
+          <button class="delete-btn" onclick="deleteHabit(this, event)" title="Delete habit">🗑️</button>
+        </div>
+      </div>
+
+      <div class="habit-btn" onclick="toggleHabit(this, event)">
+        <div class="habit-btn-content">
+          <span class="habit-emoji"></span>
+          <span class="habit-text">Meditation</span>
+        </div>
+        <div class="habit-actions">
+          <span class="check-icon">✓</span>
+          <button class="delete-btn" onclick="deleteHabit(this, event)" title="Delete habit">🗑️</button>
+        </div>
+      </div>
+
+      <div class="habit-btn" onclick="toggleHabit(this, event)">
+        <div class="habit-btn-content">
+          <span class="habit-emoji"></span>
+          <span class="habit-text">Read</span>
+        </div>
+        <div class="habit-actions">
+          <span class="check-icon">✓</span>
+          <button class="delete-btn" onclick="deleteHabit(this, event)" title="Delete habit">🗑️</button>
+        </div>
+      </div>
+
+      <div class="habit-btn" onclick="toggleHabit(this, event)">
+        <div class="habit-btn-content">
+          <span class="habit-emoji"></span>
+          <span class="habit-text">Exercise</span>
+        </div>
+        <div class="habit-actions">
+          <span class="check-icon">✓</span>
+          <button class="delete-btn" onclick="deleteHabit(this, event)" title="Delete habit">🗑️</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to Home Button -->
+    <a href="home.html" class="back-link">← Back to Home</a>
+
+  </main>
+
+  <script>
+    function updateProgress() {
+      const allHabits = document.querySelectorAll('.habit-btn');
+      const completedHabits = document.querySelectorAll('.habit-btn.completed');
+      
+      const total = allHabits.length;
+      const completed = completedHabits.length;
+      
+      // Calculate Percentage
+      const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+      
+      // Update Elements
+      document.getElementById("scoreText").innerText = `${completed} of ${total} Completed`;
+      document.getElementById("progressBar").style.width = `${percentage}%`;
+    }
+
+    function toggleHabit(element, event) {
+      if (event.target.closest('.delete-btn')) return;
+
+      element.classList.toggle("completed");
+      updateProgress();
+    }
+
+    function deleteHabit(btn, event) {
+      event.stopPropagation();
+      const habitCard = btn.closest('.habit-btn');
+      
+      habitCard.style.opacity = '0';
+      habitCard.style.transform = 'scale(0.9)';
+      
+      setTimeout(() => {
+        habitCard.remove();
+        updateProgress();
+      }, 150);
+    }
+
+    function addCustomHabit(event) {
+      event.preventDefault();
+      const input = document.getElementById("habitInput");
+      const text = input.value.trim();
+
+      if (text !== "") {
+        const stack = document.getElementById("habitStack");
+        
+        const newCard = document.createElement("div");
+        newCard.className = "habit-btn";
+        newCard.onclick = function(e) { toggleHabit(this, e); };
+        
+        newCard.innerHTML = `
+          <div class="habit-btn-content">
+            <span class="habit-emoji"></span>
+            <span class="habit-text">${text}</span>
+          </div>
+          <div class="habit-actions">
+            <span class="check-icon">✓</span>
+            <button class="delete-btn" onclick="deleteHabit(this, event)" title="Delete habit">🗑️</button>
+          </div>
+        `;
+
+        stack.appendChild(newCard);
+        input.value = "";
+        updateProgress();
+      }
+    }
+
+    // Initialize progress on load
+    document.addEventListener("DOMContentLoaded", updateProgress);
+  </script>
+</body>
+</html>
